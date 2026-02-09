@@ -1,0 +1,563 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PRIVO IMPOSTER - KALAK</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap');
+
+        :root {
+            --kalak-yellow: #FACC15;
+            --kalak-blue: #1E1B4B;
+            --kalak-dark: #0F172A;
+            --kalak-red: #EF4444;
+            --kalak-green: #22c55e;
+            --kalak-white: #FFFFFF;
+            --kalak-gray: #334155;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Almarai', sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--kalak-blue);
+            height: 100dvh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--kalak-white);
+        }
+
+        .app-shell {
+            width: 100%;
+            height: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            padding: 15px;
+            background: radial-gradient(circle at center, var(--kalak-blue), var(--kalak-dark));
+            position: relative;
+        }
+
+        /* نافذة التعليمات */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 23, 42, 0.98);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+
+        .modal-box {
+            background: var(--kalak-yellow);
+            color: var(--kalak-blue);
+            width: 100%;
+            max-width: 400px;
+            border-radius: 30px;
+            padding: 25px;
+            box-shadow: 0 12px 0px #ca8a04;
+            text-align: center;
+        }
+
+        .modal-logo {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 15px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid var(--kalak-blue);
+        }
+
+        .modal-logo img { width: 100%; height: 100%; object-fit: cover; }
+
+        .header {
+            text-align: center;
+            padding: 5px 0;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header-logo {
+            width: 65px;
+            height: 65px;
+            background: var(--kalak-yellow);
+            border-radius: 15px;
+            padding: 4px;
+            box-shadow: 0 5px 0px #ca8a04;
+            margin-bottom: 8px;
+            overflow: hidden;
+        }
+
+        .header-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--kalak-yellow);
+            text-shadow: 3px 3px 0px #854d0e;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 18px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.1s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .btn-main {
+            background-color: var(--kalak-yellow);
+            color: var(--kalak-blue);
+            box-shadow: 0 8px 0 #ca8a04;
+        }
+
+        .btn-main:active { transform: translateY(4px); box-shadow: 0 4px 0 #ca8a04; }
+
+        .btn-blue {
+            background-color: var(--kalak-blue);
+            color: var(--kalak-yellow);
+            box-shadow: 0 8px 0 #0f172a;
+        }
+
+        .content-area {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            padding: 5px;
+            min-height: 0;
+        }
+
+        .input-box {
+            background: rgba(255,255,255,0.1);
+            border: 3px solid rgba(255,255,255,0.2);
+            border-radius: 18px;
+            padding: 14px;
+            color: white;
+            font-size: 1.1rem;
+            outline: none;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .player-tag {
+            background: white;
+            color: var(--kalak-blue);
+            padding: 12px 18px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.15);
+            margin-bottom: 8px;
+        }
+
+        .reveal-card {
+            flex: 1;
+            background: var(--kalak-white);
+            border-radius: 30px;
+            margin: 15px 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--kalak-blue);
+            cursor: pointer;
+            box-shadow: 0 12px 0px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reveal-card.is-imposter {
+            background: url('1000071677.png') center center no-repeat;
+            background-size: cover;
+            border: 6px solid var(--kalak-red);
+        }
+
+        .reveal-card.is-imposter #card-imposter {
+            background: rgba(0, 0, 0, 0.45);
+            width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+        }
+
+        .reveal-card.is-imposter p {
+            font-size: 2rem;
+            font-weight: 900;
+            color: white;
+            text-shadow: 2px 2px 8px #000;
+            text-align: center;
+        }
+
+        .command-panel {
+            background: var(--kalak-gray);
+            border: 4px solid var(--kalak-yellow);
+            color: white;
+            padding: 25px;
+            border-radius: 25px;
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: 700;
+            box-shadow: 0 10px 0px rgba(0,0,0,0.3);
+            margin: auto 0;
+        }
+
+        .command-panel b {
+            font-size: 2.2rem;
+            color: var(--kalak-yellow);
+            display: block;
+            margin: 10px 0;
+            text-shadow: 2px 2px 0px #000;
+        }
+
+        .vote-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .vote-btn {
+            background: white;
+            color: var(--kalak-blue);
+            padding: 18px 10px;
+            border-radius: 15px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            text-align: center;
+            box-shadow: 0 6px 0px #cbd5e1;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .vote-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 3px 0px #cbd5e1; }
+        
+        /* حالات النجاح والفشل للتخمين */
+        .vote-btn.success {
+            background: var(--kalak-green) !important;
+            color: white !important;
+            box-shadow: 0 6px 0px #15803d !important;
+        }
+
+        .vote-btn.error {
+            background: var(--kalak-red) !important;
+            color: white !important;
+            box-shadow: 0 6px 0px #991b1b !important;
+        }
+
+        .result-box {
+            background: var(--kalak-yellow);
+            color: var(--kalak-blue);
+            padding: 20px;
+            border-radius: 25px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 0px #ca8a04;
+        }
+
+        .result-box span { font-size: 1.2rem; display: block; opacity: 0.8; }
+        .result-box b { font-size: 2.2rem; display: block; font-weight: 900; }
+
+        .score-row {
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .score-row .pts { color: var(--kalak-yellow); font-weight: 900; font-size: 1.4rem; }
+
+        .hidden { display: none !important; }
+
+        .footer { text-align: center; font-size: 0.75rem; opacity: 0.5; padding: 10px 0; }
+    </style>
+</head>
+<body>
+
+<div class="modal-overlay" id="intro-modal">
+    <div class="modal-box">
+        <div class="modal-logo"><img src="1000071672.png" alt="Logo"></div>
+        <h2 style="font-size: 1.8rem; margin-bottom: 15px;">كيف تلعب؟ 🎮</h2>
+        <ul style="list-style:none; text-align:right; margin-bottom:20px; font-weight:700; line-height: 1.6;">
+            <li>✅ أضف أسماء اللاعبين.</li>
+            <li>✅ الكل بيعرف الكلمة إلا "الجاسوس".</li>
+            <li>✅ اسألوا بعض بدون ما تفضحوا الكلمة.</li>
+            <li>✅ صوّتوا واكشفوا الجاسوس!</li>
+        </ul>
+        <button class="btn btn-blue" onclick="closeIntro()">يلا نلعب 🚀</button>
+    </div>
+</div>
+
+<div class="app-shell">
+    <div class="header">
+        <div class="header-logo"><img src="1000071672.png" alt="Logo"></div>
+        <h1 id="screen-title">PRIVO</h1>
+    </div>
+
+    <!-- 1. شاشة الإعداد -->
+    <div id="setup-screen" class="content-area">
+        <input type="text" id="p-input" class="input-box" placeholder="اسم اللاعب..." maxlength="12">
+        <button class="btn btn-main" onclick="addPlayer()">أضف لاعب +</button>
+        <div id="p-list" style="margin-top:5px; flex:1; overflow-y:auto;"></div>
+        <button class="btn btn-main" style="background:#22c55e; box-shadow:0 8px 0 #16a34a; color:white; margin-top:10px;" onclick="startGame()">ابدأ الجولة 🔥</button>
+    </div>
+
+    <!-- 2. شاشة كشف الهوية -->
+    <div id="reveal-screen" class="content-area hidden">
+        <h2 style="text-align:center; margin-bottom:10px;">دور: <span id="current-player-name" style="color:var(--kalak-yellow)">--</span></h2>
+        <div class="reveal-card" id="main-card" onclick="handleCardClick()">
+            <div id="card-init" style="text-align:center">
+                <p style="font-size:1.3rem; font-weight:800">إلمس الكرت</p>
+                <p style="font-size:4rem">🃏</p>
+            </div>
+            <div id="card-imposter" class="hidden">
+                <p>أنت الجاسوس!</p>
+            </div>
+            <div id="card-normal" class="hidden" style="text-align:center">
+                <p style="font-size:1.1rem; opacity:0.8; color: var(--kalak-blue);">الكلمة السرية:</p>
+                <p id="word-target" style="font-size:2.8rem; font-weight:900; color: var(--kalak-blue); margin-top:5px;">---</p>
+            </div>
+        </div>
+        <button class="btn btn-main" id="next-player-btn" onclick="goToNextPlayer()" style="visibility:hidden">التالي</button>
+    </div>
+
+    <!-- 3. شاشة الأسئلة -->
+    <div id="play-screen" class="content-area hidden">
+        <div class="command-panel" id="command-box"></div>
+        <div style="margin-top:auto">
+            <button class="btn btn-main" style="background:var(--kalak-gray); box-shadow:0 8px 0 #1e293b; color:white;" onclick="generateCommand()">سؤال جديد 🎲</button>
+            <button class="btn btn-main" onclick="startVoting()">انتهت الأسئلة! تصويت 🗳️</button>
+        </div>
+    </div>
+
+    <!-- 4. شاشة التصويت -->
+    <div id="vote-screen" class="content-area hidden">
+        <div style="text-align:center; background:rgba(255,255,255,0.1); padding:10px; border-radius:15px; margin-bottom:15px;">
+            <p style="font-size:1.1rem">المصوت الآن:</p>
+            <h3 id="voter-name" style="color:var(--kalak-yellow); font-size:1.8rem; font-weight:900">--</h3>
+        </div>
+        <div class="vote-grid" id="vote-list"></div>
+    </div>
+
+    <!-- 5. شاشة فرصة الجاسوس -->
+    <div id="imposter-guess-screen" class="content-area hidden">
+        <div class="result-box" style="background:var(--kalak-red); color:white; box-shadow: 0 8px 0px #991b1b;">
+            <span>يا جاسوس! انفضحت..</span>
+            <b id="imposter-name-display">--</b>
+        </div>
+        <div class="command-panel" style="margin-bottom: 20px;">
+            لو حزرت الكلمة بتاخذ <b>نقطة</b>!<br>شو كانت الكلمة السرية؟
+        </div>
+        <div class="vote-grid" id="guess-list"></div>
+    </div>
+
+    <!-- 6. شاشة النتائج -->
+    <div id="result-screen" class="content-area hidden">
+        <div class="result-box">
+            <span>🎭 الجاسوس كان:</span>
+            <b id="final-imposter-name">--</b>
+        </div>
+        <h3 style="text-align:center; margin-bottom:10px; font-size:1.3rem">ترتيب النقاط 🏆</h3>
+        <div id="leaderboard" style="flex:1; overflow-y:auto"></div>
+        <button class="btn btn-main" style="margin-top:15px" onclick="newRound()">جولة جديدة 🔄</button>
+    </div>
+
+    <div class="footer">Designed by Dr. Ahmad Alkhatib</div>
+</div>
+
+<script>
+    let players = [];
+    let scores = {};
+    let imposterIdx = -1;
+    let currentIdx = 0;
+    let secretWord = "";
+    let isRevealed = false;
+    let currentVoterIdx = 0;
+
+    const wordsBank = ["منسف", "شاورما", "سيشوار", "حومرة", "صالون", "ميك اب", "خلخال", "ساعة", "طيارة", "دكتور", "بروتين", "خاتم", "عدسات", "كريم اساس", "رموش", "عطر", "شامبو", "مستشفى", "مناكير", "بلايستيشن", "قهوة", "سفرة", "بيجاما", "ايفون", "تكتك", "مروحة", "نظارة"];
+
+    function closeIntro() { document.getElementById('intro-modal').style.display = 'none'; }
+
+    function addPlayer() {
+        const input = document.getElementById('p-input');
+        const name = input.value.trim();
+        if(name && !players.includes(name)) {
+            players.push(name);
+            scores[name] = 0;
+            input.value = "";
+            renderPlayers();
+        }
+    }
+
+    function renderPlayers() {
+        const list = document.getElementById('p-list');
+        list.innerHTML = players.map((p, i) => `
+            <div class="player-tag">
+                <span>${p}</span>
+                <span style="color:var(--kalak-red); cursor:pointer" onclick="removePlayer(${i})">✕</span>
+            </div>
+        `).join('');
+    }
+
+    function removePlayer(i) { players.splice(i, 1); renderPlayers(); }
+
+    function startGame() {
+        if(players.length < 3) return alert("يا دكتور لازم 3 لاعبين على الأقل!");
+        imposterIdx = Math.floor(Math.random() * players.length);
+        secretWord = wordsBank[Math.floor(Math.random() * wordsBank.length)];
+        currentIdx = 0;
+        showScreen('reveal-screen');
+        prepareReveal();
+    }
+
+    function prepareReveal() {
+        isRevealed = false;
+        document.getElementById('current-player-name').innerText = players[currentIdx];
+        document.getElementById('next-player-btn').style.visibility = 'hidden';
+        const card = document.getElementById('main-card');
+        card.classList.remove('is-imposter');
+        document.getElementById('card-init').classList.remove('hidden');
+        document.getElementById('card-imposter').classList.add('hidden');
+        document.getElementById('card-normal').classList.add('hidden');
+    }
+
+    function handleCardClick() {
+        if(isRevealed) return;
+        isRevealed = true;
+        document.getElementById('card-init').classList.add('hidden');
+        const card = document.getElementById('main-card');
+        if(currentIdx === imposterIdx) {
+            card.classList.add('is-imposter');
+            document.getElementById('card-imposter').classList.remove('hidden');
+        } else {
+            document.getElementById('card-normal').classList.remove('hidden');
+            document.getElementById('word-target').innerText = secretWord;
+        }
+        document.getElementById('next-player-btn').style.visibility = 'visible';
+    }
+
+    function goToNextPlayer() {
+        currentIdx++;
+        if(currentIdx < players.length) prepareReveal();
+        else startQuestions();
+    }
+
+    function startQuestions() {
+        showScreen('play-screen');
+        generateCommand();
+    }
+
+    function generateCommand() {
+        let p1 = players[Math.floor(Math.random() * players.length)];
+        let p2 = players[Math.floor(Math.random() * players.length)];
+        while(p1 === p2) p2 = players[Math.floor(Math.random() * players.length)];
+        document.getElementById('command-box').innerHTML = `يا <b>${p1}</b><br>اسأل<br><b>${p2}</b><br>عن الشيء!`;
+    }
+
+    function startVoting() {
+        currentVoterIdx = 0;
+        showScreen('vote-screen');
+        renderVoteOptions();
+    }
+
+    function renderVoteOptions() {
+        document.getElementById('voter-name').innerText = players[currentVoterIdx];
+        const list = document.getElementById('vote-list');
+        list.innerHTML = players.map((p, i) => `<button class="vote-btn" onclick="submitVote(${i})">${p}</button>`).join('');
+    }
+
+    function submitVote(targetIdx) {
+        if(targetIdx === imposterIdx) {
+            scores[players[currentVoterIdx]] = (scores[players[currentVoterIdx]] || 0) + 1;
+        }
+        currentVoterIdx++;
+        if(currentVoterIdx < players.length) renderVoteOptions();
+        else startImposterGuess();
+    }
+
+    function startImposterGuess() {
+        showScreen('imposter-guess-screen');
+        document.getElementById('imposter-name-display').innerText = players[imposterIdx];
+
+        let options = [secretWord];
+        while(options.length < 6) {
+            let randWord = wordsBank[Math.floor(Math.random() * wordsBank.length)];
+            if(!options.includes(randWord)) options.push(randWord);
+        }
+        options.sort(() => Math.random() - 0.5);
+
+        const list = document.getElementById('guess-list');
+        list.innerHTML = options.map(word => `
+            <button class="vote-btn" onclick="handleImposterGuess(this, '${word}')">${word}</button>
+        `).join('');
+    }
+
+    function handleImposterGuess(el, guessedWord) {
+        // تعطيل الأزرار لمنع الضغط المتكرر
+        const btns = document.querySelectorAll('#guess-list .vote-btn');
+        btns.forEach(b => b.disabled = true);
+
+        if(guessedWord === secretWord) {
+            el.classList.add('success');
+            scores[players[imposterIdx]] = (scores[players[imposterIdx]] || 0) + 1;
+        } else {
+            el.classList.add('error');
+            // إظهار الكلمة الصحيحة
+            btns.forEach(b => {
+                if(b.innerText === secretWord) b.classList.add('success');
+            });
+        }
+
+        // انتظار ثانيتين قبل عرض النتائج النهائية
+        setTimeout(() => {
+            showFinalResults();
+        }, 2000);
+    }
+
+    function showFinalResults() {
+        showScreen('result-screen');
+        document.getElementById('final-imposter-name').innerText = players[imposterIdx];
+        const sorted = Object.entries(scores).sort((a,b) => b[1] - a[1]);
+        document.getElementById('leaderboard').innerHTML = sorted.map(([n, s]) => `
+            <div class="score-row">
+                <span style="font-weight:800; font-size:1.1rem">${n}</span>
+                <span class="pts">${s} نقطة</span>
+            </div>
+        `).join('');
+    }
+
+    function newRound() { startGame(); }
+
+    function showScreen(id) {
+        document.querySelectorAll('.content-area').forEach(s => s.classList.add('hidden'));
+        document.getElementById(id).classList.remove('hidden');
+        const titles = {'setup-screen':'PRIVO','reveal-screen':'كشف الكرت','play-screen':'وقت الأسئلة','vote-screen':'تصويت','imposter-guess-screen':'تخمين الجاسوس','result-screen':'النتائج'};
+        document.getElementById('screen-title').innerText = titles[id];
+    }
+</script>
+</body>
+</html>
