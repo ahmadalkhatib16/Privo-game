@@ -1,0 +1,597 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privo Cheat | بريفو شيت</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --yellow: #FFDE00;
+            --blue: #0046FF;
+            --black: #0D0D0D;
+            --white: #FFFFFF;
+            --red: #FF3D3D;
+            --green: #00D166;
+            --gray: #E0E0E0;
+        }
+
+        * { 
+            box-sizing: border-box; 
+            font-family: 'Cairo', sans-serif; 
+            -webkit-tap-highlight-color: transparent; 
+        }
+
+        body {
+            background-color: var(--blue);
+            color: var(--white);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        .app-container { 
+            width: 100%; 
+            max-width: 480px; 
+            position: relative;
+        }
+
+        .card {
+            background: var(--white);
+            border: 5px solid var(--black);
+            box-shadow: 12px 12px 0px var(--black);
+            padding: 25px;
+            border-radius: 0px; 
+            color: var(--black);
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-weight: 900;
+            font-size: 3.5rem;
+            color: var(--yellow);
+            -webkit-text-stroke: 2.5px var(--black);
+            margin: 0 0 20px 0;
+            text-shadow: 6px 6px 0px var(--black);
+            line-height: 0.85;
+            text-align: center;
+            transform: rotate(-1deg);
+        }
+
+        .screen { display: none; }
+        .active { display: block; animation: pop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+        @keyframes pop { 
+            from { transform: scale(0.9); opacity: 0; } 
+            to { transform: scale(1); opacity: 1; } 
+        }
+
+        .btn {
+            background: var(--yellow);
+            border: 4px solid var(--black);
+            box-shadow: 6px 6px 0px var(--black);
+            padding: 15px;
+            font-size: 1.3rem;
+            font-weight: 900;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+            transition: 0.1s;
+            color: var(--black);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0px var(--black); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-blue { background: var(--blue); color: var(--white); }
+        .btn-red { background: var(--red); color: var(--white); }
+        .btn-green { background: var(--green); color: var(--black); }
+
+        .tag {
+            background: var(--black);
+            color: var(--yellow);
+            padding: 4px 12px;
+            font-weight: 800;
+            display: inline-block;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            transform: skewX(-10deg);
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 4px solid var(--black);
+            font-size: 1.2rem;
+            outline: none;
+            background: var(--gray);
+            font-weight: bold;
+        }
+
+        .player-list {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0;
+            max-height: 180px;
+            overflow-y: auto;
+            border: 3px solid var(--black);
+            background: #f9f9f9;
+        }
+
+        .player-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 3px solid var(--black);
+            font-weight: 900;
+        }
+
+        .player-item:last-child { border-bottom: none; }
+
+        .score-pill {
+            background: var(--blue);
+            color: white;
+            padding: 2px 10px;
+            font-size: 0.9rem;
+            margin-right: 10px;
+            border: 2px solid var(--black);
+        }
+
+        .mission-box {
+            padding: 20px;
+            border: 5px solid var(--black);
+            margin: 20px 0;
+            font-weight: bold;
+            font-size: 1.3rem;
+            line-height: 1.6;
+        }
+
+        .cheat-box { background: #ffebeb; color: var(--red); box-shadow: 8px 8px 0px var(--red); }
+        .truth-box { background: #ebffef; color: var(--green); box-shadow: 8px 8px 0px var(--green); }
+
+        .timer-circle {
+            width: 120px;
+            height: 120px;
+            border: 6px solid var(--black);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px auto;
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: var(--white);
+            box-shadow: 8px 8px 0px var(--black);
+        }
+
+        .timer-warning { background: var(--red); color: var(--white); animation: pulse 0.5s infinite; }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .footer {
+            margin-top: 25px;
+            text-align: center;
+            font-weight: 900;
+            font-size: 1rem;
+            color: var(--yellow);
+            text-shadow: 2px 2px 0px var(--black);
+            letter-spacing: 1px;
+        }
+
+        .how-to {
+            font-size: 0.9rem;
+            text-align: right;
+            margin-top: 10px;
+            color: var(--black);
+            background: #eee;
+            padding: 10px;
+            border: 2px solid var(--black);
+        }
+
+        .delete-x {
+            background: var(--red);
+            color: white;
+            border: 2px solid var(--black);
+            padding: 0 8px;
+            cursor: pointer;
+        }
+
+        .vote-option {
+            padding: 15px;
+            border: 4px solid var(--black);
+            margin: 10px 0;
+            cursor: pointer;
+            font-weight: 900;
+            font-size: 1.2rem;
+            transition: 0.1s;
+        }
+
+        .vote-option:hover { transform: translateX(-5px); }
+        .vote-option.selected { box-shadow: 8px 8px 0px var(--black); transform: translateX(-5px); }
+        .vote-cheat { background: #ffebeb; color: var(--red); }
+        .vote-truth { background: #ebffef; color: var(--green); }
+
+        .scoreboard {
+            border: 5px solid var(--black);
+            background: var(--yellow);
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .scoreboard-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            border-bottom: 3px solid var(--black);
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+
+        .scoreboard-item:last-child { border-bottom: none; }
+        
+        .rank-1 { background: #FFD700; }
+        .rank-2 { background: #C0C0C0; }
+        .rank-3 { background: #CD7F32; }
+
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <h1>PRIVOO<br>CHEAT</h1>
+
+        <!-- SCREEN 1: Setup -->
+        <div id="scr-home" class="screen active card">
+            <span class="tag">اللاعبين</span>
+            <div style="display: flex; gap: 5px;">
+                <input type="text" id="inp-name" placeholder="اسم الخوي..." maxlength="12">
+                <button class="btn btn-blue" style="margin-top:0; width: 60px;" onclick="addPlayer()">+</button>
+            </div>
+            
+            <ul id="ui-player-list" class="player-list"></ul>
+            
+            <button class="btn" id="btn-start" style="display:none;" onclick="startRound()">ابدأ اللعب 🚀</button>
+            <button class="btn btn-blue" onclick="switchScreen('scr-how')">كيف نلعب؟ 📖</button>
+        </div>
+
+        <!-- SCREEN: How to Play -->
+        <div id="scr-how" class="screen card">
+            <span class="tag">طريقة اللعب</span>
+            <div class="how-to">
+                <p><b>🎯 الهدف:</b> قفط الكذاب واكسب نقاط!</p>
+                <p>1️⃣ أضف أسماء كل الشباب (2-10 لاعبين).</p>
+                <p>2️⃣ في كل دور، الموقع يختار "المتهم".</p>
+                <p>3️⃣ المتهم ياخذ الجوال ويشوف مهمته السرية:</p>
+                <p style="margin-right: 20px;">🤥 <b>شيت:</b> يكذب قصة من الموقع.</p>
+                <p style="margin-right: 20px;">😇 <b>صادق:</b> يحكي موقف حقيقي محرج.</p>
+                <p>4️⃣ الشباب يسألون لمدة دقيقة واحدة!</p>
+                <p>5️⃣ بعد الدقيقة، الكل يصوت: شيت أو صادق؟</p>
+                <p>6️⃣ اللي يصوت صح ياخذ نقطة! 🏆</p>
+                <p><b>💡 نصيحة:</b> حاول تكون مقنع سواء كنت كذاب أو صادق!</p>
+            </div>
+            <button class="btn btn-blue" onclick="switchScreen('scr-home')">فهمت! يلا نلعب 🔥</button>
+        </div>
+
+        <!-- SCREEN 2: Transition -->
+        <div id="scr-pass" class="screen card" style="text-align: center;">
+            <span class="tag">🎯 دورك الحين</span>
+            <h2 id="target-player-name" style="font-size: 2.5rem; color: var(--blue); margin: 10px 0;">--</h2>
+            <p style="font-weight: 800; font-size: 1.3rem;">🤫 خذ الجوال وخبيه عن الكل!</p>
+            <p style="font-weight: 700;">بيطلع لك إما حقيقة أو كذبة... استعد!</p>
+            <button class="btn" onclick="generateMission()">🔓 كشف المهمة السرية</button>
+        </div>
+
+        <!-- SCREEN 3: Mission -->
+        <div id="scr-mission" class="screen card">
+            <span class="tag">🤐 سرك في بير</span>
+            <div id="mission-ui" class="mission-box"></div>
+            <p style="font-weight: 800; text-align: center; font-size: 1.2rem;">⚠️ لا تورجي أحد الشاشة!</p>
+            <button class="btn btn-blue" onclick="startPlay()">✅ جاهز للاستجواب</button>
+        </div>
+
+        <!-- SCREEN 4: Timer -->
+        <div id="scr-play" class="screen card" style="text-align: center;">
+            <span class="tag">🔥 استجواب: <span id="playing-now">--</span></span>
+            <div class="timer-circle" id="timer-val">60</div>
+            <p style="font-weight: 900; font-size: 1.2rem;">🕵️ يا شباب.. اسألوه أسئلة خبيثة وحاولوا تقفطونه!</p>
+            <button class="btn btn-red" onclick="startVoting()">⏱️ وقف الوقت - يلا نصوت!</button>
+        </div>
+
+        <!-- SCREEN 5: Voting -->
+        <div id="scr-vote" class="screen card">
+            <span class="tag">🗳️ وقت التصويت</span>
+            <h2 style="text-align: center; color: var(--blue); margin: 20px 0;">شو رأيكم في <span id="vote-player-name">--</span>؟</h2>
+            
+            <div class="vote-option vote-cheat" onclick="selectVote('CHEAT')">
+                🤥 كذاب / شيت
+            </div>
+            
+            <div class="vote-option vote-truth" onclick="selectVote('TRUTH')">
+                😇 صادق / حقيقة
+            </div>
+
+            <p style="text-align: center; font-weight: 800; margin: 20px 0;">صوتوا كلكم قبل ما نكشف الحقيقة!</p>
+            
+            <div id="vote-buttons"></div>
+            
+            <button class="btn btn-green" id="btn-reveal" onclick="revealResult()" disabled>
+                🎭 كشف الحقيقة
+            </button>
+        </div>
+
+        <!-- SCREEN 6: Result -->
+        <div id="scr-result" class="screen card" style="text-align: center;">
+            <div id="res-emoji" style="font-size: 5rem;"></div>
+            <h2 id="res-title" style="font-size: 2.2rem; margin: 0;"></h2>
+            <p id="res-desc" style="font-weight: 800; font-size: 1.2rem; margin: 20px 0;"></p>
+            
+            <div id="winners-box"></div>
+            
+            <button class="btn" style="background: var(--green);" onclick="startRound()">🔄 الجولة التالية</button>
+            <button class="btn btn-blue" onclick="showScoreboard()">🏆 لوحة النقاط</button>
+            <button class="btn btn-red" onclick="location.reload()">🔄 تصفير اللعبة</button>
+        </div>
+
+        <!-- SCREEN 7: Scoreboard -->
+        <div id="scr-scoreboard" class="screen card">
+            <span class="tag">🏆 لوحة النقاط</span>
+            <div id="scoreboard-content" class="scoreboard"></div>
+            <button class="btn btn-blue" onclick="switchScreen('scr-result')">رجوع</button>
+            <button class="btn" onclick="startRound()">جولة جديدة 🔥</button>
+        </div>
+
+        <div class="footer">
+            DONE BY DR. AHMAD ALKHATIB
+        </div>
+    </div>
+
+    <script>
+        const cheatBank = [
+            "قلهم إنك مرة صبغت شعرك في البيت وطلع لونه أخضر نيون واضطررت تحلق مكينة صفر وتقول للناس إنك دخلت الجيش.",
+            "قلهم إنك مرة دخلت عرس غلط، تعشيت وباركت للعريس وصورت معاه وطلعت وما حد عرفك، واكتشفت بعدها إن العرس كان في نفس الصالة بس طابق ثاني.",
+            "قلهم إنك مرة كنت بتطلب شاورما واكتشفت إن اللي يلف الساندوتش هو معلمك القديم اللي كان يرسبك في الرياضيات.",
+            "قلهم إنك مرة قفطت واحد يسرق بيت جيرانكم ولحقت وراه وطحت في حفرة البلدية وانكسرت رجلك والسارق هو اللي اتصل بالإسعاف.",
+            "قلهم إنك تقدر تفتح علبة بيبسي بعينك اليسرى، وإنك سويت كذا مرة قدام ضيوف وعينك ورمت 3 أيام.",
+            "قلهم إنك مرة انحبست في حمام المسجد لمدة ساعتين لين جا المؤذن وفتح لك، وفاتتك صلاة الجمعة وأنت داخل المسجد.",
+            "قلهم إنك لحد عمر 14 سنة كنت تحسب إنك إذا بلعت علكة بتلزق أمعاءك وبتموت، وكنت تصيح كل ما تبلع وحدة بالغلط.",
+            "قلهم إنك مرة شفت مشهور في محطة بنزين وسلفته 50 ريال وعطاك رقمه، وبعد سنة كاملة حولها لك مع 200 ريال إضافية اعتذار.",
+            "قلهم إنك مرة رحت الدوام لابس فردتين حذاء مختلفين (واحد أسود ووحد بني) وما انتبهت إلا الظهر لما واحد من الزملاء صورك.",
+            "قلهم إنك مرة سويت لايك لصورة من 5 سنين لواحدة تراقبها بالسوشل ميديا، وانقفطت قفطة أليمة واضطررت تمسح حسابك كله.",
+            "قلهم إنك مرة طلبت أكل من تطبيق توصيل وراح للبيت الغلط، ولما اتصلت عليهم قالوا واحد ثاني استلمه وأكله ورفض يرجعه.",
+            "قلهم إنك مرة دخلت محاضرة غلط في الجامعة وقعدت ساعة كاملة وأخذت ملاحظات، واكتشفت إنها مادة من كلية ثانية تماماً."
+        ];
+
+        let players = [];
+        let currentIndex = -1;
+        let currentRole = "";
+        let timer = 60;
+        let interval;
+        let playerVotes = {};
+        let votedPlayers = new Set();
+
+        function addPlayer() {
+            const inp = document.getElementById('inp-name');
+            const name = inp.value.trim();
+            if (name && players.length < 10 && !players.find(p => p.name === name)) {
+                players.push({ name: name, score: 0 });
+                renderPlayers();
+                inp.value = "";
+                document.getElementById('btn-start').style.display = players.length >= 2 ? "block" : "none";
+            }
+        }
+
+        function removePlayer(idx) {
+            players.splice(idx, 1);
+            renderPlayers();
+            document.getElementById('btn-start').style.display = players.length >= 2 ? "block" : "none";
+        }
+
+        function renderPlayers() {
+            const list = document.getElementById('ui-player-list');
+            list.innerHTML = players.map((p, i) => `
+                <li class="player-item">
+                    <span>${p.name} <span class="score-pill">${p.score} 🏆</span></span>
+                    <button class="delete-x" onclick="removePlayer(${i})">X</button>
+                </li>
+            `).join('');
+        }
+
+        function startRound() {
+            let next;
+            do { next = Math.floor(Math.random() * players.length); } while (next === currentIndex && players.length > 1);
+            currentIndex = next;
+            playerVotes = {};
+            votedPlayers.clear();
+            document.getElementById('target-player-name').innerText = players[currentIndex].name;
+            switchScreen('scr-pass');
+        }
+
+        function generateMission() {
+            const isCheat = Math.random() > 0.5;
+            const box = document.getElementById('mission-ui');
+            if (isCheat) {
+                currentRole = "CHEAT";
+                const story = cheatBank[Math.floor(Math.random() * cheatBank.length)];
+                box.className = "mission-box cheat-box";
+                box.innerHTML = `<div style="font-size:2.5rem; font-weight:900;">🤥 أنت شيت!</div><p style="margin-top:15px;">مهمتك: اقنعهم بهالكذبة:</p><p style="font-size:1.4rem; margin-top:10px; line-height:1.5;">"${story}"</p><p style="margin-top:15px; font-size:1.1rem;">احكيها بثقة وما تضحك! 😏</p>`;
+            } else {
+                currentRole = "TRUTH";
+                box.className = "mission-box truth-box";
+                box.innerHTML = `<div style="font-size:2.5rem; font-weight:900;">😇 أنت صادق!</div><p style="margin-top:15px;">مهمتك: احكي موقف <b>حقيقي ومحرج</b> صار لك فعلاً.</p><p style="margin-top:10px; font-size:1.1rem;">💡 حاول تحكيه بأسلوب يخليهم يشكون فيك ويحسبونك كذاب!</p><p style="margin-top:10px;">كل ما كان الموقف أغرب، كل ما صار أصعب يصدقونك! 😈</p>`;
+            }
+            switchScreen('scr-mission');
+        }
+
+        function startPlay() {
+            document.getElementById('playing-now').innerText = players[currentIndex].name;
+            switchScreen('scr-play');
+            timer = 60;
+            updateTimer();
+            clearInterval(interval);
+            interval = setInterval(() => {
+                timer--;
+                updateTimer();
+                if (timer <= 0) {
+                    clearInterval(interval);
+                    startVoting();
+                }
+            }, 1000);
+        }
+
+        function updateTimer() {
+            const timerEl = document.getElementById('timer-val');
+            timerEl.innerText = timer;
+            if (timer <= 10) {
+                timerEl.classList.add('timer-warning');
+            } else {
+                timerEl.classList.remove('timer-warning');
+            }
+        }
+
+        function startVoting() {
+            clearInterval(interval);
+            document.getElementById('vote-player-name').innerText = players[currentIndex].name;
+            
+            // Create voting buttons for each player except current
+            const voteButtonsDiv = document.getElementById('vote-buttons');
+            voteButtonsDiv.innerHTML = '<p style="font-weight: 800; margin: 15px 0;">كل واحد يختار تصويته:</p>';
+            
+            players.forEach((p, i) => {
+                if (i !== currentIndex) {
+                    voteButtonsDiv.innerHTML += `
+                        <button class="btn btn-blue" style="font-size:1rem; padding:10px; margin-top:8px;" 
+                                id="vote-btn-${i}" onclick="playerVoted(${i})">
+                            ${p.name} - جاهز للتصويت
+                        </button>
+                    `;
+                }
+            });
+            
+            switchScreen('scr-vote');
+        }
+
+        let currentVoteSelection = null;
+
+        function selectVote(choice) {
+            currentVoteSelection = choice;
+            document.querySelectorAll('.vote-option').forEach(el => el.classList.remove('selected'));
+            event.target.classList.add('selected');
+        }
+
+        function playerVoted(playerIdx) {
+            if (!currentVoteSelection) {
+                alert('اختر أولاً: شيت أو صادق!');
+                return;
+            }
+            
+            playerVotes[playerIdx] = currentVoteSelection;
+            votedPlayers.add(playerIdx);
+            
+            const btn = document.getElementById(`vote-btn-${playerIdx}`);
+            btn.innerText = `${players[playerIdx].name} - صوّت ✓`;
+            btn.disabled = true;
+            btn.style.opacity = '0.6';
+            
+            // Check if all players voted
+            if (votedPlayers.size === players.length - 1) {
+                document.getElementById('btn-reveal').disabled = false;
+            }
+            
+            currentVoteSelection = null;
+            document.querySelectorAll('.vote-option').forEach(el => el.classList.remove('selected'));
+        }
+
+        function revealResult() {
+            const title = document.getElementById('res-title');
+            const desc = document.getElementById('res-desc');
+            const emoji = document.getElementById('res-emoji');
+            const winnersBox = document.getElementById('winners-box');
+            
+            let winners = [];
+            
+            // Check who voted correctly
+            Object.keys(playerVotes).forEach(idx => {
+                if (playerVotes[idx] === currentRole) {
+                    players[idx].score += 1;
+                    winners.push(players[idx].name);
+                }
+            });
+            
+            if (currentRole === "CHEAT") {
+                emoji.innerText = "🤥";
+                title.innerText = "كان كذاب!";
+                title.style.color = "var(--red)";
+                desc.innerText = `${players[currentIndex].name} كان يكذب عليكم! القصة كانت من تأليف الموقع 😈`;
+            } else {
+                emoji.innerText = "😇";
+                title.innerText = "كان صادق!";
+                title.style.color = "var(--green)";
+                desc.innerText = `${players[currentIndex].name} كان يحكي الحقيقة! اللي ما صدقوه ظلموه 😅`;
+            }
+
+            // Show winners
+            if (winners.length > 0) {
+                winnersBox.innerHTML = `
+                    <div style="background: var(--yellow); border: 4px solid var(--black); padding: 15px; margin: 20px 0;">
+                        <div style="font-weight: 900; font-size: 1.3rem; margin-bottom: 10px;">🏆 قفطوه صح:</div>
+                        <div style="font-size: 1.1rem;">${winners.join(' • ')}</div>
+                        <div style="margin-top: 10px; font-weight: 800;">كل واحد ياخذ نقطة! 🎉</div>
+                    </div>
+                `;
+            } else {
+                winnersBox.innerHTML = `
+                    <div style="background: #ffebeb; border: 4px solid var(--black); padding: 15px; margin: 20px 0;">
+                        <div style="font-weight: 900; font-size: 1.3rem;">😅 ما حد قفطه!</div>
+                        <div style="margin-top: 10px;">كلكم غلطانين! 🤷‍♂️</div>
+                    </div>
+                `;
+            }
+
+            renderPlayers();
+            switchScreen('scr-result');
+        }
+
+        function showScoreboard() {
+            const sorted = [...players].sort((a, b) => b.score - a.score);
+            const content = document.getElementById('scoreboard-content');
+            
+            content.innerHTML = sorted.map((p, i) => {
+                let rankClass = '';
+                let medal = '';
+                if (i === 0) { rankClass = 'rank-1'; medal = '🥇'; }
+                else if (i === 1) { rankClass = 'rank-2'; medal = '🥈'; }
+                else if (i === 2) { rankClass = 'rank-3'; medal = '🥉'; }
+                
+                return `
+                    <div class="scoreboard-item ${rankClass}">
+                        <span>${medal} ${i + 1}. ${p.name}</span>
+                        <span>${p.score} نقطة 🏆</span>
+                    </div>
+                `;
+            }).join('');
+            
+            switchScreen('scr-scoreboard');
+        }
+
+        function switchScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        document.getElementById('inp-name').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') addPlayer();
+        });
+    </script>
+</body>
+</html>
